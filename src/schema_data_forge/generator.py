@@ -66,14 +66,19 @@ ProgressCallback = Callable[[GenerationAttempt], None]
 
 def _strip_fences(text: str) -> str:
     stripped = text.strip()
-    if not stripped.startswith("```"):
+    start = stripped.find("```")
+    if start == -1:
         return stripped
-    lines = stripped.splitlines()
-    if lines[0].startswith("```"):
-        lines = lines[1:]
-    if lines and lines[-1].strip().startswith("```"):
-        lines = lines[:-1]
-    return "\n".join(lines).strip()
+    body = stripped[start + 3 :]
+    if body.startswith(("json", "JSON", "xml", "XML")):
+        nl = body.find("\n")
+        body = body[nl + 1 :] if nl != -1 else ""
+    elif body.startswith("\n"):
+        body = body[1:]
+    close = body.find("```")
+    if close != -1:
+        body = body[:close]
+    return body.strip() or stripped
 
 
 def extract_document(raw: str, kind: SchemaKind) -> str:
