@@ -81,15 +81,32 @@ def _strip_fences(text: str) -> str:
     return body.strip() or stripped
 
 
+def _first_json_value(text: str) -> object:
+    decoder = json.JSONDecoder()
+    for index, char in enumerate(text):
+        if char not in "{[":
+            continue
+        try:
+            value, _end = decoder.raw_decode(text, index)
+        except json.JSONDecodeError:
+            continue
+        return value
+    raise json.JSONDecodeError("no JSON value", text, 0)
+
+
 def extract_document(raw: str, kind: SchemaKind) -> str:
     """Pull the candidate document out of the model's JSON envelope."""
     text = _strip_fences(raw)
     try:
         envelope = json.loads(text)
-    except json.JSONDecodeError as exc:
-        if kind is SchemaKind.XML_SCHEMA and text.startswith("<"):
-            return text
-        raise GenerationError(f"model output is not valid JSON: {exc}") from exc
+    except json.JSONDecodeError:
+        try:
+            envelope = _first_json_value(text)
+        except json.JSONDecodeError as exc:
+            stripped = text.lstrip()
+            if kind is SchemaKind.XML_SCHEMA and stripped.startswith("<"):
+                return text
+            raise GenerationError(f"model output is not valid JSON: {exc}") from exc
 
     if kind is SchemaKind.XML_SCHEMA:
         if isinstance(envelope, dict):
