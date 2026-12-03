@@ -234,7 +234,7 @@ def format_document(document: str, kind: SchemaKind) -> str:
     """Pretty-print a document, returning it unchanged when it cannot be parsed."""
     if kind is SchemaKind.JSON_SCHEMA:
         try:
-            parsed: Any = json.loads(document)
+            parsed: Any = json.loads(document.lstrip("﻿"))
         except json.JSONDecodeError:
             return document
         return json.dumps(parsed, indent=2, ensure_ascii=False)
