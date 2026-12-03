@@ -116,8 +116,14 @@ def extract_document(raw: str, kind: SchemaKind) -> str:
                     return _strip_fences(value)
         raise GenerationError(f'model output has no "{_XML_ENVELOPE_KEY}" string field')
 
-    if isinstance(envelope, dict) and _JSON_ENVELOPE_KEY in envelope:
-        instance = envelope[_JSON_ENVELOPE_KEY]
+    _JSON_ALIASES = (_JSON_ENVELOPE_KEY, "json", "document", "instance", "sample", "content")
+    if isinstance(envelope, dict):
+        for key in _JSON_ALIASES:
+            if key in envelope:
+                instance = envelope[key]
+                break
+        else:
+            instance = envelope
     else:
         instance = envelope
     return json.dumps(instance, indent=2, ensure_ascii=False)
