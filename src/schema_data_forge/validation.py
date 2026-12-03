@@ -206,7 +206,7 @@ def validate(document: str, schema_text: str, kind: SchemaKind) -> ValidationRep
 
 def detect_schema_kind(schema_text: str) -> SchemaKind:
     """Guess the schema language of ``schema_text`` from its first meaningful characters."""
-    stripped = schema_text.lstrip()
+    stripped = schema_text.lstrip("﻿").lstrip()
     if stripped.startswith("<"):
         return SchemaKind.XML_SCHEMA
     return SchemaKind.JSON_SCHEMA
