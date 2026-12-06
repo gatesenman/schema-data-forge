@@ -47,10 +47,14 @@ git clone https://github.com/gatesenman/schema-data-forge.git
 cd schema-data-forge
 python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 
+```
+
 ## 使い方
 
+```bash
 pip install -e .
 python -m schema_data_forge.web            # --host が使えます
+```
 
 ## 設定
 
