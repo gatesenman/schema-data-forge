@@ -20,6 +20,10 @@ Um editor de ambiente de trabalho que gera dados de exemplo JSON / XML a partir 
 
 *Validação*
 
+![Modelo JSON Schema](assets/screenshot-json-schema.png)
+
+*Modelo JSON Schema selecionado no editor*
+
 ## Funcionalidades
 
 - **Dois tipos de esquema**: JSON Schema (validado com `jsonschema`) e XSD (validado com `xmlschema`), detetados automaticamente; no XSD escolhe o elemento raiz entre os elementos globais do esquema.

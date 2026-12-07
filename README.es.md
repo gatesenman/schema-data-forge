@@ -20,6 +20,10 @@ Un editor de escritorio que genera datos de ejemplo JSON / XML a partir de **JSO
 
 *Validación*
 
+![Plantilla JSON Schema](assets/screenshot-json-schema.png)
+
+*Plantilla JSON Schema seleccionada en el editor*
+
 ## Funciones
 
 - **Dos tipos de esquema**: JSON Schema (validado con `jsonschema`) y XSD (validado con `xmlschema`), detectados automáticamente; en XSD elige el elemento raíz entre los elementos globales del esquema.

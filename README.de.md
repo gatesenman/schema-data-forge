@@ -20,6 +20,10 @@ Ein Desktop-Editor, der JSON- / XML-Beispieldaten aus **JSON Schema** und **XML 
 
 *Validierung*
 
+![JSON-Schema-Vorlage](assets/screenshot-json-schema.png)
+
+*JSON-Schema-Vorlage im Editor ausgewählt*
+
 ## Funktionen
 
 - **Zwei Schemaarten**: JSON Schema (geprüft mit `jsonschema`) und XSD (geprüft mit `xmlschema`), automatisch erkannt; bei XSD wählen Sie das Wurzelelement aus den globalen Elementen des Schemas.

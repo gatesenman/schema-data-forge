@@ -20,6 +20,10 @@
 
 *検証*
 
+![JSON Schema テンプレート](assets/screenshot-json-schema.png)
+
+*エディターで JSON Schema テンプレートを選択*
+
 ## 機能
 
 - **2 種のスキーマ**：JSON Schema（`jsonschema` で検証）と XSD（`xmlschema` で検証）。自動判定されます。XSD では、スキーマのグローバル要素からルート要素を選びます。

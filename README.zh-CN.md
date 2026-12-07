@@ -36,6 +36,10 @@
 
 *校验*
 
+![JSON Schema 模板](assets/screenshot-json-schema.png)
+
+*编辑器中选中 JSON Schema 模板*
+
 ## 功能特性
 
 - **两种 Schema**：JSON Schema（`jsonschema` 校验）与 XSD（`xmlschema` 校验），自动识别；XSD 可从全局元素中选择根元素。
