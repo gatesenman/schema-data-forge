@@ -20,6 +20,10 @@
 
 *검증*
 
+![JSON Schema 템플릿](assets/screenshot-json-schema.png)
+
+*편집기에서 JSON Schema 템플릿 선택*
+
 ## 기능
 
 - **스키마 유형 두 가지**: JSON Schema(`jsonschema`로 검증)와 XSD(`xmlschema`로 검증). 자동 감지됩니다. XSD에서는 스키마의 전역 요소에서 루트 요소를 고릅니다.

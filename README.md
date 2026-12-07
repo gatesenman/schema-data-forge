@@ -20,6 +20,10 @@ A desktop editor that generates JSON / XML sample data from **JSON Schema** and 
 
 *Validation*
 
+![JSON Schema template](assets/screenshot-json-schema.png)
+
+*JSON Schema template selected in the editor*
+
 ## Features
 
 - **Two schema types**: JSON Schema (validated with `jsonschema`) and XSD (validated with `xmlschema`), auto-detected; for XSD you pick the root element from the schema's global elements.
