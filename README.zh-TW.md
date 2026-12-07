@@ -11,8 +11,8 @@
 一個桌面編輯器：用大模型（DeepSeek）根據 **JSON Schema** 和 **XML Schema（XSD）** 生成 JSON / XML 示例資料，並且**每次結果都強制經過 Schema 校驗**。模型輸出沒通過校驗時，會把校驗錯誤反饋給模型重新生成，直到通過或達到最大嘗試次數。介面是一個本地 FastAPI Web 應用，可以在原生窗口（pywebview）或瀏覽器中打開。
 
 - **兩種 Schema**：JSON Schema（`jsonschema` 校驗）與 XSD（`xmlschema` 校驗），自動識別；XSD 可從全局元素中選擇根元素。
-- **生成 → 校驗 → 修復循環**：每次生成都做校驗，失敗時把錯誤反饋給模型重試（預設最多 4 次）；進度通過 SSE 實時寫入日誌，可隨時停止。
-- **模型設置**：API Key（或環境變量 `DEEPSEEK_API_KEY`）、模型（`deepseek-chat` / `deepseek-reasoner`）、Base URL、Temperature、最大嘗試次數，以及自由填寫的生成要求。
+- **生成 → 校驗 → 修復循環**：每次生成都做校驗，失敗時把錯誤反饋給模型重試（預設最多 4 次）；進度通過 SSE 即時寫入日誌，可隨時停止。
+- **模型設定**：API Key（或環境變量 `DEEPSEEK_API_KEY`）、模型（`deepseek-chat` / `deepseek-reasoner`）、Base URL、Temperature、最大嘗試次數，以及自由填寫的生成要求。
 - **編輯器**：Schema 與生成資料均使用 CodeMirror，支持語法高亮、Lint、括號匹配、XML 摺疊；可打開 Schema 文件、格式化、手動修改後重新校驗、下載。
 - **校驗報告**：通過 / 失敗徽標，以及包含位置、行號、錯誤資訊的錯誤表。
 - **視圖切換**：JSON 結果可切換爲 JSON、YAML、TOML 顯示。
@@ -43,8 +43,8 @@
 ## 功能特色
 
 - **兩種 Schema**：JSON Schema（`jsonschema` 校驗）與 XSD（`xmlschema` 校驗），自動識別；XSD 可從全局元素中選擇根元素。
-- **生成 → 校驗 → 修復循環**：每次生成都做校驗，失敗時把錯誤反饋給模型重試（預設最多 4 次）；進度通過 SSE 實時寫入日誌，可隨時停止。
-- **模型設置**：API Key（或環境變量 `DEEPSEEK_API_KEY`）、模型（`deepseek-chat` / `deepseek-reasoner`）、Base URL、Temperature、最大嘗試次數，以及自由填寫的生成要求。
+- **生成 → 校驗 → 修復循環**：每次生成都做校驗，失敗時把錯誤反饋給模型重試（預設最多 4 次）；進度通過 SSE 即時寫入日誌，可隨時停止。
+- **模型設定**：API Key（或環境變量 `DEEPSEEK_API_KEY`）、模型（`deepseek-chat` / `deepseek-reasoner`）、Base URL、Temperature、最大嘗試次數，以及自由填寫的生成要求。
 - **編輯器**：Schema 與生成資料均使用 CodeMirror，支持語法高亮、Lint、括號匹配、XML 摺疊；可打開 Schema 文件、格式化、手動修改後重新校驗、下載。
 - **校驗報告**：通過 / 失敗徽標，以及包含位置、行號、錯誤資訊的錯誤表。
 - **視圖切換**：JSON 結果可切換爲 JSON、YAML、TOML 顯示。
