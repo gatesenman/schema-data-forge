@@ -66,14 +66,32 @@ ProgressCallback = Callable[[GenerationAttempt], None]
 
 def _strip_fences(text: str) -> str:
     stripped = text.strip()
-    if not stripped.startswith("```"):
+    start = stripped.find("```")
+    if start == -1:
         return stripped
-    lines = stripped.splitlines()
-    if lines[0].startswith("```"):
-        lines = lines[1:]
-    if lines and lines[-1].strip().startswith("```"):
-        lines = lines[:-1]
-    return "\n".join(lines).strip()
+    body = stripped[start + 3 :]
+    if body.startswith(("json", "JSON", "xml", "XML")):
+        nl = body.find("\n")
+        body = body[nl + 1 :] if nl != -1 else ""
+    elif body.startswith("\n"):
+        body = body[1:]
+    close = body.find("```")
+    if close != -1:
+        body = body[:close]
+    return body.strip() or stripped
+
+
+def _first_json_value(text: str) -> object:
+    decoder = json.JSONDecoder()
+    for index, char in enumerate(text):
+        if char not in "{[":
+            continue
+        try:
+            value, _end = decoder.raw_decode(text, index)
+        except json.JSONDecodeError:
+            continue
+        return value
+    raise json.JSONDecodeError("no JSON value", text, 0)
 
 
 def extract_document(raw: str, kind: SchemaKind) -> str:
@@ -81,10 +99,14 @@ def extract_document(raw: str, kind: SchemaKind) -> str:
     text = _strip_fences(raw)
     try:
         envelope = json.loads(text)
-    except json.JSONDecodeError as exc:
-        if kind is SchemaKind.XML_SCHEMA and text.startswith("<"):
-            return text
-        raise GenerationError(f"model output is not valid JSON: {exc}") from exc
+    except json.JSONDecodeError:
+        try:
+            envelope = _first_json_value(text)
+        except json.JSONDecodeError as exc:
+            stripped = text.lstrip()
+            if kind is SchemaKind.XML_SCHEMA and stripped.startswith("<"):
+                return text
+            raise GenerationError(f"model output is not valid JSON: {exc}") from exc
 
     if kind is SchemaKind.XML_SCHEMA:
         if isinstance(envelope, dict):
@@ -94,8 +116,14 @@ def extract_document(raw: str, kind: SchemaKind) -> str:
                     return _strip_fences(value)
         raise GenerationError(f'model output has no "{_XML_ENVELOPE_KEY}" string field')
 
-    if isinstance(envelope, dict) and _JSON_ENVELOPE_KEY in envelope:
-        instance = envelope[_JSON_ENVELOPE_KEY]
+    _JSON_ALIASES = (_JSON_ENVELOPE_KEY, "json", "document", "instance", "sample", "content")
+    if isinstance(envelope, dict):
+        for key in _JSON_ALIASES:
+            if key in envelope:
+                instance = envelope[key]
+                break
+        else:
+            instance = envelope
     else:
         instance = envelope
     return json.dumps(instance, indent=2, ensure_ascii=False)

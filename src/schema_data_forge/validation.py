@@ -206,7 +206,7 @@ def validate(document: str, schema_text: str, kind: SchemaKind) -> ValidationRep
 
 def detect_schema_kind(schema_text: str) -> SchemaKind:
     """Guess the schema language of ``schema_text`` from its first meaningful characters."""
-    stripped = schema_text.lstrip()
+    stripped = schema_text.lstrip("﻿").lstrip()
     if stripped.startswith("<"):
         return SchemaKind.XML_SCHEMA
     return SchemaKind.JSON_SCHEMA
@@ -234,7 +234,7 @@ def format_document(document: str, kind: SchemaKind) -> str:
     """Pretty-print a document, returning it unchanged when it cannot be parsed."""
     if kind is SchemaKind.JSON_SCHEMA:
         try:
-            parsed: Any = json.loads(document)
+            parsed: Any = json.loads(document.lstrip("﻿"))
         except json.JSONDecodeError:
             return document
         return json.dumps(parsed, indent=2, ensure_ascii=False)
